@@ -16,3 +16,18 @@ const caros = conta.itens.filter((item) => item.preco > 50);
 
 console.log(pc.bold("unidades pedidas:"),unidades);
 console.log(pc.bold("Itens acima de R$ 50:"),caros.length);
+
+
+
+const subtotalCentavos = Math.round(subtotal * 100);
+const gorjetaCentavos = Math.round(subtotalCentavos * conta.gorjeta / 100);
+const totalCentavos = subtotalCentavos + gorjetaCentavos;
+
+console.log(`Subtotal: R$ ${(subtotalCentavos / 100).toFixed(2)}`);
+console.log(`Gorjeta (${conta.gorjeta}%): R$ ${(gorjetaCentavos / 100).toFixed(2)}`);
+console.log(`Total: R$ ${(totalCentavos / 100).toFixed(2)}`);
+
+const PorPessoa = Math.floor(totalCentavos / conta.pessoas);
+const sobra = totalCentavos % conta.pessoas;
+console.log(`Por pessoa: R$ ${(PorPessoa / 100).toFixed(2)}`);
+console.log(`Centavos que sobram: ${sobra}`);
