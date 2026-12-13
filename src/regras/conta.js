@@ -52,3 +52,25 @@ export function lerPessoas(texto) {
   return null;
 }
 
+export function somarItens(itens) {
+  let soma = 0;
+  for (const item of itens) {
+    soma = soma + paraCentavos(item.preco) * item.quantidade;
+  }
+  return soma;
+}
+
+export function dividirConta(total, pessoas) {
+  const parte = Math.floor(total / pessoas);
+  const sobra = total % pessoas;
+  const partes = [];
+  for (let i = 0; i < pessoas; i++) {
+    if (i < sobra) {
+      partes.push(parte + 1);
+    } else {
+      partes.push(parte);
+    }
+  }
+  return partes;
+}
+
