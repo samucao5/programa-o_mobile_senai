@@ -5,9 +5,17 @@ import { paraCentavos, calcularGorjeta, formatarReais, lerValor, lerPessoas } fr
 
 const texto = fs.readFileSync('src/data/conta.json', 'utf-8');
 const conta = JSON.parse(texto);
+let pessoas = conta.pessoas;
+if (process.argv[3]) {
+  pessoas = lerPessoas(process.argv[3]);
+}
+
+if (pessoas === null) {
+  console.log(`Número de pessoas inválido: "${process.argv[3]}". Digite um número inteiro de 1 a 50.`);
+} else {
 
 console.log(pc.bold('Racha-conta:'), conta.restaurante);
-console.log('Pessoas na mesa:', conta.pessoas);
+console.log('Pessoas na mesa:', pessoas);
 console.log('Itens na conta:', conta.itens.length);
 console.table(conta.itens);
 const subtotal = conta.itens.reduce((total, item) => total + item.preco * item.quantidade, 0);
@@ -32,8 +40,8 @@ console.log(`Subtotal: R$ ${formatarReais(subtotalCentavos)}`);
 console.log(`Gorjeta (${conta.gorjeta}%): R$ ${formatarReais(gorjetaCentavos)}`);
 console.log(`Total: R$ ${formatarReais(totalCentavos)}`);
 
-const PorPessoa = Math.floor(totalCentavos / conta.pessoas);
-const sobra = totalCentavos % conta.pessoas;
+const PorPessoa = Math.floor(totalCentavos / pessoas);
+const sobra = totalCentavos % pessoas;
 console.log(`Por pessoa: R$ ${formatarReais(PorPessoa)}`);
 console.log(`Centavos que sobram: ${formatarReais(sobra)}`);
 
@@ -42,3 +50,5 @@ console.log(`Centavos que sobram: ${formatarReais(sobra)}`);
 
 //console.log(formatarReais(18750));
 //console.log(formatarReais(5));
+
+}

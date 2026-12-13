@@ -1,4 +1,4 @@
-import { calcularGorjeta, paraCentavos, formatarReais, lerValor } from './conta.js';
+import { calcularGorjeta, paraCentavos, formatarReais, lerValor, lerPessoas} from './conta.js';
 
 test('gorjeta de 10% sobre R$ 187,50 é R$ 18,75', () => {
   expect(calcularGorjeta(18750, 10)).toBe(1875);
@@ -50,3 +50,15 @@ test.each([
     expect(formatarReais(valorEntrada)).toEqual(valorSaida);
 });
 
+test.each([
+  ['4', 4],
+  [' 4 ', 4],
+  ['1', 1],
+  ['50', 50],
+])('lerPessoas("%s") dá %i', (texto, esperado) => {
+  expect(lerPessoas(texto)).toBe(esperado);
+});
+
+test.each(['', '0', '51', '2,5', '-3', 'três'])('lerPessoas("%s") dá null', (texto) => {
+  expect(lerPessoas(texto)).toBe(null);
+});
