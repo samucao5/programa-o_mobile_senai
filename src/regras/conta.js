@@ -8,5 +8,13 @@ export function calcularGorjeta(subtotal, percentual = 10) {
 
 export function formatarReais(Centavos)
 {
-    return `R$ ${(Centavos / 100).toFixed(2)}`;
+    return `R$ ${(Centavos / 100).toFixed(2).replace('.',',')}`;
+}
+
+export function lerValor(texto) {
+  let limpo = texto.trim();
+  limpo = limpo.replace('R$', '');
+  limpo = limpo.trim();
+  limpo = limpo.replace(',', '.');
+  return paraCentavos(Number(limpo));
 }

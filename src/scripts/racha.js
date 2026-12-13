@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import pc from 'picocolors';
-import { paraCentavos, calcularGorjeta, formatarReais } from '../regras/conta.js';
+import { paraCentavos, calcularGorjeta, formatarReais, lerValor } from '../regras/conta.js';
 
 
 const texto = fs.readFileSync('src/data/conta.json', 'utf-8');
@@ -21,7 +21,10 @@ console.log(pc.bold("Itens acima de R$ 50:"), caros.length);
 
 
 
-const subtotalCentavos = paraCentavos(subtotal);
+let subtotalCentavos = paraCentavos(subtotal);
+if (process.argv[2]) {
+  subtotalCentavos = lerValor(process.argv[2]);
+}
 const gorjetaCentavos = calcularGorjeta(subtotalCentavos, conta.gorjeta);
 const totalCentavos = subtotalCentavos + gorjetaCentavos;
 
@@ -34,8 +37,8 @@ const sobra = totalCentavos % conta.pessoas;
 console.log(`Por pessoa: R$ ${(PorPessoa / 100).toFixed(2)}`);
 console.log(`Centavos que sobram: ${sobra}`);
 
-console.log(calcularGorjeta(18750));
-console.log(calcularGorjeta(18750, 15));
+//console.log(calcularGorjeta(18750));
+//console.log(calcularGorjeta(18750, 15));
 
-console.log(formatarReais(18750));
-console.log(formatarReais(5));
+//console.log(formatarReais(18750));
+//console.log(formatarReais(5));
