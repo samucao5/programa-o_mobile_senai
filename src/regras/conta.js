@@ -18,3 +18,11 @@ export function lerValor(texto) {
   limpo = limpo.replace(',', '.');
   return paraCentavos(Number(limpo));
 }
+
+export function lerPessoas(texto) {
+  const pessoas = Number(texto.trim());
+  if (Number.isInteger(pessoas) && pessoas >= 1 && pessoas <= 50) {
+    return pessoas;
+  }
+  return null;
+}
