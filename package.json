@@ -4,14 +4,19 @@
   "description": "Divide a conta do restaurante sem perder nenhum centavo",
   "main": "index.js",
   "scripts": {
-  "test": "echo \"Error: no test specified\" && exit 1",
-  "racha": "node src/scripts/racha.js"
-},
+    "test": "jest",
+    "racha": "node src/scripts/racha.js"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "dependencies": {
     "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.29.17",
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2"
   }
 }
