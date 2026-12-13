@@ -1,4 +1,4 @@
-import { calcularGorjeta, paraCentavos, formatarReais, lerValor, lerPessoas ,somarItens, dividirConta} from './conta.js';
+import { calcularGorjeta, paraCentavos, formatarReais, lerValor, lerPessoas ,somarItens, dividirConta, formatarDataHora, montarRecibo} from './conta.js';
 
 test('gorjeta de 10% sobre R$ 187,50 é R$ 18,75', () => {
   expect(calcularGorjeta(18750, 10)).toBe(1875);
@@ -100,4 +100,38 @@ test('a soma das partes de dividirConta(20625, 4) é 20625', () => {
   }
 
   expect(soma).toBe(20625);
+});
+
+test('formatarDataHora mostra dia, mês, ano, hora e minuto', () => {
+  const data = new Date(2026, 9, 28, 19, 42);
+  expect(formatarDataHora(data)).toBe('28/10/2026 19:42');
+});
+
+test('formatarDataHora põe zero à esquerda', () => {
+  const data = new Date(2026, 2, 5, 9, 7);
+  expect(formatarDataHora(data)).toBe('05/03/2026 09:07');
+});
+
+test('montarRecibo devolve as 9 linhas esperadas', () => {
+  const recibo = montarRecibo({
+    restaurante: 'Cantina Bella Nonna',
+    subtotal: 18750,
+    percentual: 10,
+    pessoas: 4,
+    data: new Date(2026, 9, 28, 19, 42)
+  });
+
+  const linhas = recibo.split('\n');
+
+  expect(linhas).toEqual([
+    'Cantina Bella Nonna',
+    '28/10/2026 19:42',
+    'Subtotal: R$ 187,50',
+    'Gorjeta (10%): R$ 18,75',
+    'Total: R$ 206,25',
+    'Pessoa 1: R$ 51,57',
+    'Pessoa 2: R$ 51,56',
+    'Pessoa 3: R$ 51,56',
+    'Pessoa 4: R$ 51,56'
+  ]);
 });
